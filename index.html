@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Para Doryan 💗</title>
+
+  <style>
+    :root{
+      --bg0:#050409;
+      --bg1:#0a0612;
+      --pink:#ff3d8a;
+      --pink2:#ff77b5;
+      --card: rgba(255,255,255,.06);
+      --border: rgba(255,255,255,.12);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --shadow: 0 26px 90px rgba(0,0,0,.68);
+      --radius: 26px;
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{ height:100%; }
+
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(255,61,138,.20), transparent 55%),
+        radial-gradient(900px 500px at 90% 10%, rgba(255,119,181,.14), transparent 60%),
+        radial-gradient(900px 700px at 50% 110%, rgba(255,61,138,.10), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg0));
+      color: var(--text);
+      overflow-x:hidden;
+    }
+
+    .stars, .stars2{
+      position: fixed; inset:0;
+      background-repeat: repeat;
+      pointer-events:none;
+      opacity:.55;
+      mix-blend-mode: screen;
+      z-index:0;
+    }
+
+    .stars{
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,.8) 50%, transparent 51%),
+        radial-gradient(1px 1px at 30% 80%, rgba(255,255,255,.7) 50%, transparent 51%),
+        radial-gradient(1px 1px at 70% 30%, rgba(255,255,255,.6) 50%, transparent 51%),
+        radial-gradient(1px 1px at 90% 60%, rgba(255,255,255,.7) 50%, transparent 51%),
+        radial-gradient(1px 1px at 55% 55%, rgba(255,255,255,.55) 50%, transparent 51%);
+      background-size: 220px 220px;
+      animation: drift 22s linear infinite;
+    }
+
+    .stars2{
+      opacity:.35;
+      background-image:
+        radial-gradient(1px 1px at 15% 55%, rgba(255,193,220,.7) 50%, transparent 51%),
+        radial-gradient(1px 1px at 42% 15%, rgba(255,193,220,.5) 50%, transparent 51%),
+        radial-gradient(1px 1px at 82% 78%, rgba(255,193,220,.6) 50%, transparent 51%),
+        radial-gradient(1px 1px at 62% 40%, rgba(255,193,220,.45) 50%, transparent 51%);
+      background-size: 260px 260px;
+      animation: drift2 34s linear infinite;
+    }
+
+    @keyframes drift{ to{ transform: translate3d(-120px, 80px, 0); } }
+    @keyframes drift2{ to{ transform: translate3d(140px, -90px, 0); } }
+
+    .hearts{
+      position: fixed; inset:0;
+      pointer-events:none;
+      z-index:1;
+      overflow:hidden;
+    }
+
+    .heart{
+      position:absolute;
+      bottom:-40px;
+      font-size: 18px;
+      opacity: .0;
+      filter: drop-shadow(0 10px 20px rgba(255,61,138,.25));
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp{
+      0%{ transform: translateY(0) scale(.8); opacity:0; }
+      10%{ opacity:.75; }
+      100%{ transform: translateY(-110vh) scale(1.25); opacity:0; }
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 26px 16px 50px;
+      position:relative;
+      z-index:2;
+    }
+
+    .shell{ width:min(720px, 96vw); }
+
+    .card{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 26px;
+      box-shadow: 0 26px 90px rgba(0,0,0,.68);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .glow{
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(520px 260px at 20% 0%, rgba(255,61,138,.22), transparent 60%),
+        radial-gradient(560px 340px at 85% 15%, rgba(255,119,181,.15), transparent 65%),
+        radial-gradient(700px 460px at 50% 110%, rgba(255,61,138,.10), transparent 70%);
+      pointer-events:none;
+      opacity:.85;
+    }
+
+    .content{ position:relative; padding: 22px; }
+
+    h1{ margin: 4px 0 10px; font-size: 28px; letter-spacing:.2px; }
+    p{ margin: 10px 0; line-height: 1.55; color: rgba(255,255,255,.90); }
+    .muted{ color: rgba(255,255,255,.72); font-size: 13.5px; }
+
+    .divider{
+      height:1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+      margin: 14px 0;
+    }
+
+    .row{ display:flex; gap:12px; }
+    .row > *{ flex:1; }
+
+    label{
+      display:block;
+      margin: 10px 0 6px;
+      color: rgba(255,255,255,.86);
+      font-size: 13px;
+    }
+
+    input{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+      color:#fff;
+      font-size: 15px;
+      outline:none;
+    }
+
+    input:focus{
+      border-color: rgba(255,61,138,.55);
+      box-shadow: 0 0 0 4px rgba(255,61,138,.14);
+    }
+
+    .btn{
+      width:100%;
+      margin-top: 14px;
+      padding: 13px 14px;
+      border:0;
+      border-radius: 18px;
+      cursor:pointer;
+      color:#fff;
+      font-weight: 900;
+      font-size: 15.5px;
+      background: linear-gradient(135deg, rgba(255,61,138,.95), rgba(255,119,181,.88));
+      box-shadow: 0 16px 50px rgba(255,61,138,.20);
+    }
+
+    .btn:hover{ filter: brightness(1.05); }
+
+    .btn.secondary{
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow:none;
+      font-weight: 800;
+    }
+
+    .error{
+      display:none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255,61,138,.10);
+      border: 1px solid rgba(255,61,138,.32);
+      color: rgba(255,255,255,.92);
+      font-size: 13.5px;
+    }
+
+    .chip{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      color: rgba(255,255,255,.72);
+      font-size: 12px;
+      backdrop-filter: blur(10px);
+    }
+
+    .envelopeWrap{
+      display:flex;
+      justify-content:center;
+      margin: 18px 0 6px;
+    }
+
+    .envelope{
+      width: 260px;
+      height: 165px;
+      position: relative;
+      cursor: pointer;
+      transform: translateZ(0);
+      filter: drop-shadow(0 18px 45px rgba(0,0,0,.55));
+    }
+
+    .env-body{
+      position:absolute; inset:0;
+      border-radius: 18px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(10px);
+      overflow:hidden;
+    }
+
+    .env-body:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(240px 160px at 15% 0%, rgba(255,61,138,.22), transparent 65%),
+        radial-gradient(240px 180px at 90% 30%, rgba(255,119,181,.12), transparent 70%);
+      opacity:.9;
+    }
+
+    .env-top{
+      position:absolute;
+      left:0; right:0;
+      top:-2px;
+      height: 90px;
+      transform-origin: top center;
+      transition: transform 800ms cubic-bezier(.2,.9,.2,1);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.06));
+      border: 1px solid rgba(255,255,255,.14);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .seal{
+      position:absolute;
+      left: 50%;
+      top: 76px;
+      transform: translateX(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.55), rgba(255,61,138,.92) 60%, rgba(255,61,138,.85));
+      box-shadow: 0 18px 40px rgba(255,61,138,.22);
+      border: 1px solid rgba(255,255,255,.22);
+      display:flex; align-items:center; justify-content:center;
+      font-weight: 900;
+      color: rgba(255,255,255,.92);
+      letter-spacing: .5px;
+      transition: transform 400ms ease;
+      user-select:none;
+    }
+
+    .envelope:hover .seal{ transform: translateX(-50%) scale(1.06); }
+
+    .open .env-top{ transform: rotateX(180deg); }
+    .open .seal{ transform: translateX(-50%) scale(0.95); opacity:.95; }
+
+    .letter{
+      display:none;
+      margin-top: 12px;
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(0,0,0,.22);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .letterTitle{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pillSmall{
+      font-size: 12px;
+      color: rgba(255,255,255,.72);
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    .typing{
+      font-size: 15.5px;
+      color: rgba(255,255,255,.92);
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+
+    .signature{
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255,255,255,.14);
+      color: rgba(255,255,255,.92);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .sigName{
+      font-weight: 900;
+      letter-spacing:.3px;
+    }
+
+    .footer{
+      margin-top: 12px;
+      text-align:center;
+      color: rgba(255,255,255,.62);
+      font-size: 12.5px;
+    }
+
+    .pdWrap{
+      margin-top: 18px;
+      text-align:center;
+      display:none;
+      opacity:0;
+      transform: translateY(10px);
+      transition: all 700ms ease;
+    }
+
+    .pdWrap.show{
+      display:block;
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    .pdWrap img{
+      width: 220px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 18px 40px rgba(0,0,0,.55);
+      margin-top: 10px;
+    }
+
+    .hidden{ display:none; }
+
+    @media (max-width:520px){
+      .row{ flex-direction: column; }
+      h1{ font-size: 26px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stars"></div>
+  <div class="stars2"></div>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="wrap">
+    <div class="shell">
+
+      <div class="card">
+        <div class="glow"></div>
+
+        <div class="content">
+
+          <!-- LOGIN VIEW -->
+          <section id="loginView">
+            <h1>Acceso a la carta 💌</h1>
+
+            <p class="muted"></p>
+
+            <div class="divider"></div>
+
+            <div class="row">
+              <div>
+                <label for="user">Usuario</label>
+                <input id="user" placeholder="Escribe tu usuario..." autocomplete="off">
+              </div>
+              <div>
+                <label for="pass">Contraseña</label>
+                <input id="pass" type="password" placeholder="••••••••">
+              </div>
+            </div>
+
+            <button id="loginBtn" class="btn" type="button">Abrir 💗</button>
+            <button id="hintBtn" class="btn secondary" type="button">Pista 👀</button>
+
+            <div id="error" class="error"></div>
+
+            <div class="footer">Tip: cuando abras el sobre sonará la canción ✨</div>
+          </section>
+
+          <!-- LETTER VIEW -->
+          <section id="letterView" class="hidden">
+            <div class="chip">💗 Bienvenido, Lindo</div>
+
+            <h1>✨</h1>
+
+            <p>
+              Solo quería dejarte un detalle bonito…
+              <br><span class="muted"></span>
+            </p>
+
+            <div class="envelopeWrap">
+              <div class="envelope" id="envelope" title="Tócame para abrir">
+                <div class="env-body"></div>
+                <div class="env-top"></div>
+                <div class="seal">A</div>
+              </div>
+            </div>
+
+            <p class="muted" style="text-align:center;margin-top:6px;">
+              Toca el sobre para abrir la carta 💌
+            </p>
+
+            <div class="letter" id="letterBox">
+              <div class="letterTitle">
+                <div class="pillSmall">💗 Carta para Doryan</div>
+                <div class="pillSmall" id="datePill">📅</div>
+              </div>
+
+              <div class="typing" id="typing"></div>
+
+              <div class="pdWrap" id="pdWrap">
+                <p style="color: rgba(255,255,255,.85); font-size: 14px; margin:0;">
+                  <b>PDT:</b> estos somos tú y yo XD &lt;3
+                </p>
+                <img src="final.png.jpeg" alt="nosotros">
+              </div>
+
+              <div class="signature">
+                <button id="backBtn" class="btn secondary" type="button"
+                  style="margin:0; width:auto; padding:10px 14px;">
+                  Volver al inicio
+                </button>
+              </div>
+            </div>
+
+            <div class="footer" id="stamp"></div>
+          </section>
+
+          <!-- AUDIO (sin reproductor visible) -->
+          <audio id="bgm" preload="auto" loop>
+            <source src="music.mp3.mp3" type="audio/mpeg" />
+          </audio>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const VALID_USER = "doryan";
+    const VALID_PASS = "17042003";
+
+    const LETTER_TEXT = [
+      "Querido Dor…",
+      "",
+      "Hoy quise dejarte esta carta sé que no es algo enorme ni perfecto, pero la hice con muchísimo cariño. Y es que hay algo bonito contigo… apareces en mi mente sin avisar, de repente como una canción que se queda pegada, pero de las bonitas… de esas que uno no quiere dejar de escuchar y tampoco quiere que se acaben.",
+      "",
+      "Y la verdad, me encanta todo de ti. Me gusta hablar contigo cuando me cuentas cosas sobre ti o sobre las cosas que amas, como por ejemplo CR7 jsjs. Me gusta tu forma de ser, tu manera de molestarme y hacerme reír, incluso con tu humor todo rancio jasjasjs (okno mentiris chiquitín). Me gusta tu energía, tu vibra y esa forma tan tuya de ser… esa forma única que solo tú tienes, que sin darte cuenta cambia mi día. Me gusta que contigo hasta lo simple se siente bonito. Me gusta cómo eres cuando estás tranquilo y también cuando estás en tu mood de bromear conmigo. Y es que contigo todo se siente más tranquilo, como si estuviera en casa. Así me siento contigo, protegida. Y lo más lindo es que contigo puedo ser yo sin pensar demasiado… solo estando, y ya.",
+      "",
+      "Me encanta la idea de cuidarte, de verte bien y de verte sonreír. Me encanta verte brillar y triunfar, aunque sean cosas pequeñas, aunque a veces tú mismo no lo notes. Porque en serio, Dor… tú vales mucho, y no siempre la gente te lo recuerda como debería.",
+      "",
+      "Y bueno, aunque sea así,solo con palabras, aunque sea con este pequeño detalle… quiero que sepas que me gusta tenerte cerca. Me gusta saber de ti, si algún día estás cansado o con la cabeza llena, aquí tienes un lugar donde puedes respirar un poquito.",
+      "",
+      "Si hoy te sientes feliz aunque sea un ratito, de verdad me encantaría ser parte de eso. Y si hoy no estás bien del todo, igual quiero que sepas que estoy contigo.",
+      "",
+      "Gracias por existir. Gracias por estar. Gracias por ser tú. Gracias por quedarte de alguna forma en mis días. Y si algún día dudas de ti, quiero que recuerdes que hay alguien aquí que te mira bonito y te admira más de lo que imaginas.",
+      "",
+      "Feliz 14, Dor… Te mando un abrazo de esos que se sienten fuerte, aunque no estén cerca.",
+      "",
+      "Con cariño del más bonito…",
+      "— Andy 💗"
+    ].join("\n");
+
+    const loginView = document.getElementById("loginView");
+    const letterView = document.getElementById("letterView");
+    const user = document.getElementById("user");
+    const pass = document.getElementById("pass");
+    const loginBtn = document.getElementById("loginBtn");
+    const hintBtn = document.getElementById("hintBtn");
+    const backBtn = document.getElementById("backBtn");
+    const error = document.getElementById("error");
+    const stamp = document.getElementById("stamp");
+
+    const envelope = document.getElementById("envelope");
+    const letterBox = document.getElementById("letterBox");
+    const typingEl = document.getElementById("typing");
+    const datePill = document.getElementById("datePill");
+
+    const bgm = document.getElementById("bgm");
+    bgm.volume = 0.55; // volumen fijo (puedes cambiarlo)
+
+    const hearts = document.getElementById("hearts");
+    const pdWrap = document.getElementById("pdWrap");
+
+    function showError(msg){
+      error.style.display = "block";
+      error.textContent = msg;
+    }
+    function hideError(){
+      error.style.display = "none";
+      error.textContent = "";
+    }
+
+    function goLetter(){
+      loginView.classList.add("hidden");
+      letterView.classList.remove("hidden");
+      hideError();
+      makeStamp();
+    }
+
+    function goLogin(){
+      letterView.classList.add("hidden");
+      loginView.classList.remove("hidden");
+      hideError();
+      pass.value = "";
+      user.focus();
+
+      envelope.classList.remove("open");
+      letterBox.style.display = "none";
+      typingEl.textContent = "";
+      stopTyping();
+      openedOnce = false;
+
+      pdWrap.classList.remove("show");
+      pdWrap.style.display = "none";
+
+      // opcional: parar música si vuelves al inicio
+      bgm.pause();
+      bgm.currentTime = 0;
+    }
+
+    function makeStamp(){
+      const now = new Date();
+      stamp.textContent = "Hecho por Andy para Dor• " + now.toLocaleString("es-BO");
+      datePill.textContent = "📅 " + now.toLocaleDateString("es-BO");
+    }
+
+    function tryLogin(){
+      const u = (user.value || "").trim().toLowerCase();
+      const p = (pass.value || "").trim();
+
+      if(!u || !p){
+        showError("Te faltó usuario y/o contraseña 😅");
+        return;
+      }
+
+      if(u === VALID_USER && p === VALID_PASS){
+        goLetter();
+      } else {
+        showError("Usuario o contraseña incorrectos 👀 (usa Pista si te trabas)");
+      }
+    }
+
+    loginBtn.addEventListener("click", tryLogin);
+
+    hintBtn.addEventListener("click", () => {
+      showError("Pista: usuario = doryan • contraseña = 17042003 😉");
+    });
+
+    user.addEventListener("keydown", (e)=>{ if(e.key==="Enter") pass.focus(); });
+    pass.addEventListener("keydown", (e)=>{ if(e.key==="Enter") tryLogin(); });
+    backBtn.addEventListener("click", goLogin);
+
+    let typingTimer = null;
+    function stopTyping(){
+      if(typingTimer) clearInterval(typingTimer);
+      typingTimer = null;
+    }
+
+    function typeText(text){
+      stopTyping();
+      typingEl.textContent = "";
+      let i = 0;
+
+      typingTimer = setInterval(()=> {
+        typingEl.textContent += text[i] ?? "";
+        i++;
+
+        if(i >= text.length){
+          stopTyping();
+          burstHearts();
+
+          setTimeout(()=> {
+            pdWrap.style.display = "block";
+            setTimeout(()=> pdWrap.classList.add("show"), 20);
+          }, 450);
+        }
+      }, 18);
+    }
+
+    // ✅ audio + abrir sobre
+    let openedOnce = false;
+    envelope.addEventListener("click", async ()=> {
+      // intentar reproducir audio en el click real
+      if(bgm.paused){
+        try{
+          await bgm.play();
+          hideError();
+        }catch(err){
+          showError("Tu navegador bloqueó el audio 😭 Abre con Live Server o prueba otro navegador.");
+        }
+      }
+
+      envelope.classList.toggle("open");
+
+      if(!openedOnce){
+        openedOnce = true;
+        letterBox.style.display = "block";
+
+        pdWrap.classList.remove("show");
+        pdWrap.style.display = "none";
+
+        typeText(LETTER_TEXT);
+        burstHearts();
+      } else {
+        letterBox.style.display = "block";
+      }
+    });
+
+    const heartChars = ["💗","💖","💕","💞","💘","✨"];
+
+    function spawnHeart(){
+      const s = document.createElement("div");
+      s.className = "heart";
+      s.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+
+      const left = Math.random()*100;
+      const dur = 6 + Math.random()*6;
+      const size = 14 + Math.random()*18;
+
+      s.style.left = left + "vw";
+      s.style.animationDuration = dur + "s";
+      s.style.fontSize = size + "px";
+      s.style.opacity = "0";
+
+      hearts.appendChild(s);
+      setTimeout(()=> s.remove(), (dur*1000)+500);
+    }
+
+    setInterval(()=> {
+      if(Math.random() < 0.55) spawnHeart();
+    }, 650);
+
+    function burstHearts(){
+      for(let i=0;i<14;i++){
+        setTimeout(spawnHeart, i*60);
+      }
+    }
+
+    user.focus();
+  </script>
+</body>
+</html>
